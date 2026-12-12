@@ -425,9 +425,11 @@ app.post('/api/tools/run', async (req, res) => {
   }
 });
 
-app.use((_req, res) => {
+app.use((req, res) => {
   res.status(404).json({
     code: 'NOT_FOUND',
+    method: req.method,
+    path: req.path,
     error: 'Route not found. Send POST /api/chat with {"query": "..."} or open GET /docs.',
   });
 });
